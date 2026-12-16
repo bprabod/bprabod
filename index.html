@@ -149,7 +149,7 @@ loadGithubLanguages();
 async function loadGithubProjects(){
  const container=document.getElementById('github-projects');
  const status=document.getElementById('github-projects-status');
- const cacheKey='bprabod-github-projects-v4';
+ const cacheKey='bprabod-github-projects-v5';
  const cacheMs=30*60*1000;
  const hiddenSourceRepos=new Set(['niraaofficial']);
  function renderProjects(repos){
@@ -228,6 +228,16 @@ async function loadGithubProjects(){
   const response=await fetch('https://api.github.com/users/bprabod/repos?type=owner&sort=updated&per_page=100',{headers:{Accept:'application/vnd.github+json'}});
   if(!response.ok)throw new Error('GitHub API request failed ('+response.status+')');
   const repos=(await response.json()).filter(repo=>!repo.fork&&!repo.archived&&repo.size>0&&repo.name.toLowerCase()!=='bprabod');
+  const featured={
+   niraaofficial:{
+    website:'https://bprabod.github.io/niraaofficial/',
+    description:'The official NIRAA creator website for Sinhala gaming content. Explore PC and mobile gaming videos, GTA VI gameplay, racing games, YouTube videos, livestreams, playlists and creator updates.'
+   },
+   ghostfollow:{
+    website:'https://bprabod.github.io/GhostFollow/',
+    description:'GhostFollow is a privacy-conscious Instagram follow-back checker. Import your Instagram data export to compare Followers and Following and identify accounts that do not follow you back. It supports JSON and HTML exports, handles split follower files, and does not ask for your Instagram password, login or cookies.'
+   }
+  };
   const projects=await Promise.all(repos.map(async repo=>{
    let website=(repo.homepage||'').trim();
    if(website&&!/^https?:\/\//i.test(website))website='https://'+website;
@@ -243,6 +253,8 @@ async function loadGithubProjects(){
     }catch(e){}
    }
    if(!description)description=readme.description;
+   const featuredProject=featured[repo.name.toLowerCase()];
+   if(featuredProject){website=featuredProject.website;description=featuredProject.description;}
    return {name:repo.name,description,html_url:repo.html_url,website};
   }));
   projects.sort((a,b)=>{
@@ -254,8 +266,8 @@ async function loadGithubProjects(){
  }catch(error){
   if(!container.querySelector('.project')){
    const fallback=[
-    {name:'niraaofficial',description:'Official website for Nlishan Niriyella.',html_url:'https://github.com/bprabod/niraaofficial',website:''},
-    {name:'GhostFollow',description:'A privacy-conscious checker that finds accounts you follow that do not follow you back.',html_url:'https://github.com/bprabod/GhostFollow',website:''}
+    {name:'niraaofficial',description:'The official NIRAA creator website for Sinhala gaming content. Explore PC and mobile gaming videos, GTA VI gameplay, racing games, YouTube videos, livestreams, playlists and creator updates.',html_url:'https://github.com/bprabod/niraaofficial',website:'https://bprabod.github.io/niraaofficial/'},
+    {name:'GhostFollow',description:'GhostFollow is a privacy-conscious Instagram follow-back checker. Import your Instagram data export to compare Followers and Following and identify accounts that do not follow you back. It supports JSON and HTML exports, handles split follower files, and does not ask for your Instagram password, login or cookies.',html_url:'https://github.com/bprabod/GhostFollow',website:'https://bprabod.github.io/GhostFollow/'}
    ];
    renderProjects(fallback);
    status.textContent='Showing saved project details. Live links will appear when GitHub is reachable.';
