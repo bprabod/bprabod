@@ -173,23 +173,23 @@ async function loadGithubProjects(){
  }
  function readmeInfo(markdown){
   if(!markdown)return {description:'',website:''};
-  const urls=[...markdown.matchAll(/(?:https?:\\/\\/|www\\.)[^\\s)\\]>]+/gi)].map(m=>m[0].replace(/[.,;]+$/,'').replace(/^www\\./i,'https://www.'));
+  const urls=[...markdown.matchAll(/(?:https?:\/\/|www\.)[^\s)\]>]+/gi)].map(m=>m[0].replace(/[.,;]+$/,'').replace(/^www\./i,'https://www.'));
   let website='';
-  const lines=markdown.split(/\\r?\\n/);
+  const lines=markdown.split(/\r?\n/);
   for(let i=0;i<lines.length;i++){
    const line=lines[i].trim();
    if(/(?:live|demo|website|visit|hosted)/i.test(line)){
-    const match=line.match(/https?:\\/\\/[^\\s)\\]>]+/i);
+    const match=line.match(/https?:\/\/[^\s)\]>]+/i);
     if(match){website=match[0].replace(/[.,;]+$/,'');break;}
    }
   }
-  if(!website)website=urls.find(url=>/github\\.io/i.test(url))||'';
+  if(!website)website=urls.find(url=>/github\.io/i.test(url))||'';
   let description='';
   for(const raw of lines){
    const line=raw.trim();
-   if(!line||/^#|^!\\[|^\\[!|^<|^\\x60{3}|^[-*]{3,}/.test(line))continue;
-   if(/^https?:\\/\\//i.test(line)||/^\\[.*\\]:/.test(line))continue;
-   description=line.replace(/^>\\s*/,'').replace(/\\*\\*/g,'').replace(/\\[(.*?)\\]\\([^)]*\\)/g,'$1').replace(/\\s+/g,' ').trim();
+   if(!line||/^#|^!\[|^\[!|^<|^\x60{3}|^[-*]{3,}/.test(line))continue;
+   if(/^https?:\/\//i.test(line)||/^\[.*\]:/.test(line))continue;
+   description=line.replace(/^>\s*/,'').replace(/\*\*/g,'').replace(/\[(.*?)\]\([^)]*\)/g,'$1').replace(/\s+/g,' ').trim();
    if(description.length>220)description=description.slice(0,217)+'…';
    if(description)break;
   }
@@ -214,7 +214,7 @@ async function loadGithubProjects(){
   const repos=(await response.json()).filter(repo=>!repo.fork&&!repo.archived&&repo.size>0&&repo.name.toLowerCase()!=='bprabod');
   const projects=await Promise.all(repos.map(async repo=>{
    let website=(repo.homepage||'').trim();
-   if(website&&!/^https?:\\/\\//i.test(website))website='https://'+website;
+   if(website&&!/^https?:\/\//i.test(website))website='https://'+website;
    let description=(repo.description||'').trim();
    let readme={description:'',website:''};
    if(!website||!description)readme=await getReadmeInfo(repo);
