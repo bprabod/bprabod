@@ -26,60 +26,40 @@ h1{font-size:clamp(4rem,9vw,7.6rem);line-height:.94;letter-spacing:-.095em;margi
 section{padding:96px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:34px}.section-head h2{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.075em;line-height:1.05;margin:12px 0 0}.section-note{color:var(--muted);font-size:.85rem;max-width:310px}
 .glass{border:1px solid var(--edge);background:linear-gradient(145deg,rgba(225,225,232,.095),rgba(120,120,130,.025));backdrop-filter:blur(24px);box-shadow:inset 0 1px #ffffff17,0 22px 70px #0005;position:relative;overflow:hidden}
 .about-card{border-radius:22px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:35px}.about-card p{color:#aaaab2;margin:0;line-height:1.95}.about-side{border-left:1px solid var(--edge);padding-left:30px;display:flex;flex-direction:column;justify-content:center;gap:15px}.about-side div{display:flex;justify-content:space-between;gap:15px;font-size:.85rem}.about-side span:first-child{color:var(--muted)}
-/* Scroll-grown golden skill tree */
-.tree-section{position:relative;padding-top:115px;padding-bottom:125px}.tree-shell{position:relative;max-width:940px;margin:0 auto;padding:38px 28px 52px;border-radius:28px;overflow:hidden}
-.tree-shell:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#c8a96b0b,transparent 55%)}
-.tree-intro{text-align:center;position:relative;z-index:2;margin-bottom:34px}.tree-intro .eyebrow{justify-content:center;color:var(--gold)}.tree-intro h3{font-size:clamp(1.6rem,4vw,2.5rem);letter-spacing:-.06em;margin:10px 0}.tree-intro p{color:var(--muted);font-size:.86rem;margin:0}
-.tree-stage{position:relative;min-height:620px;max-width:760px;margin:auto}
-.tree-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1}
-.tree-path{fill:none;stroke:var(--gold);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;opacity:.18;filter:drop-shadow(0 0 4px #c8a96b44)}
-.tree-path.main{stroke-width:3.1;opacity:.26}.tree-path.draw{opacity:1;filter:drop-shadow(0 0 7px #d8b978aa)}
-.tree-pulse{fill:var(--gold-bright);opacity:0;filter:drop-shadow(0 0 9px #f1d69a)}
-.tree-node{position:absolute;z-index:3;width:210px;min-height:78px;padding:14px 16px;border:1px solid #ffffff1c;border-radius:16px;background:linear-gradient(145deg,#c7c7cf1c,#7777800b);backdrop-filter:blur(18px);box-shadow:inset 0 1px #ffffff16,0 15px 40px #0005;opacity:.48;transform:translateY(15px) scale(.97);transition:opacity 1s var(--ease),transform 1s var(--ease),border-color .8s,box-shadow .8s}
-.tree-node.active{opacity:1;transform:translateY(0) scale(1);border-color:#c8a96b80;box-shadow:inset 0 1px #ffffff20,0 0 32px #c8a96b13,0 18px 50px #0007}
-.tree-node .node-kicker{display:block;font: .58rem "DM Mono",monospace;letter-spacing:.12em;color:var(--gold);margin-bottom:4px}.tree-node strong{font-size:.92rem;letter-spacing:-.02em}.tree-node small{display:block;color:#a9a9b1;font-size:.68rem;margin-top:2px}
-.node-left{left:2%;text-align:right}.node-right{right:2%;text-align:left}.node-1{top:8%}.node-2{top:27%}.node-3{top:47%}.node-4{top:66%}.node-5{top:85%;transform:translateY(15px) scale(.97);left:calc(50% - 105px);text-align:center}.node-5.active{transform:translateY(0) scale(1)}
-.tree-foot{text-align:center;color:#8f8f98;font:.62rem "DM Mono",monospace;letter-spacing:.12em;margin-top:8px}
+/* One continuous living tree spanning the full page */
+main{position:relative;isolation:isolate}
+main>.page-tree{position:absolute;inset:0 auto 0 0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
+.page-tree path{fill:none;stroke:#c8a96b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.16;filter:drop-shadow(0 0 4px #c8a96b55)}
+.page-tree .trunk{stroke-width:2.8;opacity:.27}
+.page-tree .branch{stroke-width:1.55}
+.page-tree .active{opacity:.82;filter:drop-shadow(0 0 6px #e1c17f99)}
+.page-tree .flow{fill:#f1d69a;filter:drop-shadow(0 0 8px #f1d69a);opacity:0}
+.page-tree .leaf{fill:#c8a96b;opacity:0;filter:drop-shadow(0 0 7px #c8a96b)}
+.growth-anchor{position:relative;z-index:1}
 .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.project{border-radius:21px;transition:transform .8s var(--ease),border-color .6s,box-shadow .6s}.project:hover{transform:translateY(-9px);border-color:#ffffff45;box-shadow:0 30px 80px #000a}.project-art{height:205px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#ffffff18,transparent 60%),linear-gradient(135deg,#222328,#0c0c0f)}.project-art:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 22px #ffffff06,0 0 0 44px #ffffff04}.project-symbol{position:relative;width:95px;height:95px;border-radius:26px;border:1px solid #ffffff30;background:#ffffff12;backdrop-filter:blur(20px);display:grid;place-items:center;font-size:2.2rem;box-shadow:0 15px 45px #0007}.project-body{padding:23px}.project-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{font-size:.6rem;color:#dedee5}.number{font-size:.62rem;color:#737184}.project h3{font-size:1.25rem;letter-spacing:-.04em;margin:12px 0 7px}.project p{color:var(--muted);font-size:.85rem;line-height:1.8;margin:0}
 .contact{border-radius:25px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:25px}.contact h2{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.08em;line-height:1.05;margin:13px 0}.contact p{color:var(--muted);margin:0}.contact .btn{white-space:nowrap}
 footer{padding:25px 0 35px;border-top:1px solid #ffffff12;color:#777687;font-size:.72rem}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-brand{color:#ddd;font-weight:800;font-size:1rem;letter-spacing:-.06em}
 .reveal{opacity:0;transform:translate3d(0,38px,0);filter:blur(4px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s}.reveal.visible{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
 @keyframes riseIn{from{opacity:0;transform:translateY(28px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}@keyframes navIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}@keyframes orbBreathe{0%,100%{transform:scale(.94);opacity:.65}50%{transform:scale(1.08);opacity:1}}@keyframes portraitFloat{0%,100%{transform:translateY(0) rotate(1deg)}50%{transform:translateY(-10px) rotate(-.3deg)}}@keyframes chipFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
-@media(max-width:760px){.wrap{width:min(100% - 32px,560px)}.nav{height:60px;padding:0 15px}.brand-avatar{width:42px;height:42px;flex-basis:42px}.nav-links{gap:15px}.nav-links a{font-size:.58rem}.nav-cta{display:none}.hero{grid-template-columns:1fr;padding:78px 0 48px;gap:10px;min-height:auto}.hero-copy{text-align:center}.hero .eyebrow,.actions{justify-content:center}.lead{margin:auto}.visual{min-height:420px}.profile-frame{width:min(82%,340px)}.chip-one{right:0}.chip-two{left:0}.section-head{display:block}.section-note{margin-top:14px}.about-card{grid-template-columns:1fr;gap:22px;padding:23px}.about-side{border-left:0;border-top:1px solid var(--edge);padding:20px 0 0}.projects{grid-template-columns:1fr}.project-art{height:185px}section{padding:72px 0}.tree-section{padding:75px 0}.tree-shell{padding:28px 12px 35px}.tree-stage{min-height:650px}.tree-node{width:clamp(135px,39vw,190px);padding:11px 12px}.node-left{left:0}.node-right{right:0}.node-1{top:9%}.node-2{top:28%}.node-3{top:48%}.node-4{top:68%}.node-5{top:87%;left:calc(50% - 90px);width:180px}.tree-node strong{font-size:.8rem}.tree-node small{font-size:.62rem}.tree-svg{opacity:.9}.contact{padding:28px;display:block}.contact .btn{margin-top:22px}.footer-inner{flex-direction:column;align-items:flex-start}}
+@media(max-width:760px){.wrap{width:min(100% - 32px,560px)}.nav{height:60px;padding:0 15px}.brand-avatar{width:42px;height:42px;flex-basis:42px}.nav-links{gap:15px}.nav-links a{font-size:.58rem}.nav-cta{display:none}.hero{grid-template-columns:1fr;padding:78px 0 48px;gap:10px;min-height:auto}.hero-copy{text-align:center}.hero .eyebrow,.actions{justify-content:center}.lead{margin:auto}.visual{min-height:420px}.profile-frame{width:min(82%,340px)}.chip-one{right:0}.chip-two{left:0}.section-head{display:block}.section-note{margin-top:14px}.about-card{grid-template-columns:1fr;gap:22px;padding:23px}.about-side{border-left:0;border-top:1px solid var(--edge);padding:20px 0 0}.projects{grid-template-columns:1fr}.project-art{height:185px}section{padding:72px 0}.contact{padding:28px;display:block}.contact .btn{margin-top:22px}.footer-inner{flex-direction:column;align-items:flex-start}}
 @media(max-width:390px){.brand-avatar{width:38px;height:38px;flex-basis:38px}.nav-links{gap:10px}.nav-links a{font-size:.53rem}.brand{font-size:1.05rem}h1{font-size:3.7rem}.tree-stage{min-height:680px}.tree-node{width:132px;padding:9px}.node-5{width:170px;left:calc(50% - 85px)}.tree-node strong{font-size:.73rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}.tree-node{opacity:1;transform:none}.tree-node.node-5{transform:none}.tree-path{stroke-dashoffset:0!important;opacity:1}}
 </style>
 </head>
 <body>
 <div class="nav-wrap wrap"><nav class="nav" aria-label="Main navigation"><a class="brand brand-avatar" href="#home" aria-label="bprabod home"><img src="assets/profile.webp" alt="" width="42" height="42"><span class="sr-only">bprabod</span></a><div class="nav-links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div><a class="nav-cta mono" href="#contact">Let's connect ↗</a></nav></div>
-<main>
+<main>\n<svg class="page-tree" id="pageTree" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="pageGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f7443"/><stop offset=".48" stop-color="#c8a96b"/><stop offset="1" stop-color="#f1d69a"/></linearGradient></defs><path class="trunk" id="pageTrunk" stroke="url(#pageGold)"></path><g id="pageBranches"></g><circle class="flow" id="pageFlow" r="4"></circle></svg>
 <header class="hero wrap" id="home">
 <div class="hero-copy"><div class="eyebrow"><i class="dot"></i> DIGITAL CREATOR</div><h1>Ideas into<br><span class="glow">digital.</span></h1><p class="lead">I’m bprabod — exploring web design and creating digital experiences, useful tools and projects with curiosity and creativity.</p><div class="actions"><a class="btn primary" href="#projects">Explore my work ↗</a><a class="btn secondary" href="#about">A little about me</a></div></div>
 <div class="visual profile-visual" aria-label="Profile photo of bprabod"><div class="orb"></div><div class="profile-frame"><img class="profile-photo" src="assets/profile.webp" alt="bprabod profile portrait" width="320" height="320" fetchpriority="high"><div class="profile-caption"><span class="profile-status"></span><span>bprabod · DIGITAL CREATOR</span></div></div><div class="float-chip chip-one">✦ CREATIVE MINDSET</div><div class="float-chip chip-two">BUILDING IDEAS ↗</div></div>
 </header>
-<section class="wrap reveal" id="about"><div class="section-head"><div><div class="eyebrow">01 / ABOUT</div><h2>A bit about<br>what I do.</h2></div><p class="section-note">Curiosity leads the process. Creativity shapes the result.</p></div><div class="about-card glass"><p>I’m a digital creator interested in how thoughtful design and technology can turn simple ideas into useful experiences. This is my space to share what I make, what I’m learning and the projects I’m exploring.</p><div class="about-side"><div><span>Focus</span><strong>Digital creation</strong></div><div><span>Interest</span><strong>Web design</strong></div><div><span>Approach</span><strong>Learn · Build · Improve</strong></div></div></div></section>
-<section class="tree-section wrap reveal" id="skills"><div class="section-head"><div><div class="eyebrow">02 / GROWTH PATH</div><h2>Skills that<br>keep growing.</h2></div><p class="section-note">A living map of what I’m learning, exploring and building — one branch at a time.</p></div>
-<div class="tree-shell glass"><div class="tree-intro"><div class="eyebrow">THE SKILL TREE</div><h3>Rooted in curiosity.</h3><p>Scroll down and watch each branch come to life.</p></div>
-<div class="tree-stage" id="treeStage">
-<svg class="tree-svg" viewBox="0 0 760 620" preserveAspectRatio="none" aria-hidden="true">
-<defs><linearGradient id="goldFlow" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8f7443"/><stop offset=".55" stop-color="#c8a96b"/><stop offset="1" stop-color="#f1d69a"/></linearGradient><filter id="goldGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<path class="tree-path" d="M380 610 C380 520 380 475 380 420 C380 360 380 320 380 260 C380 205 380 160 380 105 L380 18"/>
-<path class="tree-path" d="M380 510 C320 490 260 450 145 420 M380 420 C440 398 505 360 615 330 M380 325 C320 300 255 265 145 235 M380 235 C450 210 520 170 615 145"/>
-<path class="tree-path main" d="M380 610 C380 520 380 475 380 420 C380 360 380 320 380 260 C380 205 380 160 380 105 L380 18"/>
-<path class="tree-path" d="M380 510 C320 490 260 450 145 420 M380 420 C440 398 505 360 615 330 M380 325 C320 300 255 265 145 235 M380 235 C450 210 520 170 615 145"/>
-<circle class="tree-pulse" id="treePulse" cx="380" cy="610" r="5" filter="url(#goldGlow)"/>
-</svg>
-<div class="tree-node node-left node-1" data-at=".2"><span class="node-kicker">01 / ROOTS</span><strong>Creative Thinking</strong><small>Ideas · Curiosity · Concepts</small></div>
-<div class="tree-node node-right node-2" data-at=".4"><span class="node-kicker">02 / BRANCH</span><strong>Web Design</strong><small>Layouts · UI · Responsive</small></div>
-<div class="tree-node node-left node-3" data-at=".58"><span class="node-kicker">03 / BRANCH</span><strong>Digital Tools</strong><small>Useful ideas · Experiments</small></div>
-<div class="tree-node node-right node-4" data-at=".76"><span class="node-kicker">04 / BRANCH</span><strong>Creative Builds</strong><small>Projects · Problem solving</small></div>
-<div class="tree-node node-5" data-at=".94"><span class="node-kicker">05 / NEW LEAVES</span><strong>Always Learning</strong><small>Explore · Improve · Grow</small></div>
-</div><div class="tree-foot">KEEP LEARNING · KEEP BUILDING · KEEP GROWING</div></div></section>
-<section class="wrap reveal" id="projects"><div class="section-head"><div><div class="eyebrow">03 / SELECTED WORK</div><h2>Things I’m<br>building.</h2></div><p class="section-note">A growing collection of experiments, tools and digital projects.</p></div><div class="projects">
+<section class="wrap reveal growth-anchor" id="about"><div class="section-head"><div><div class="eyebrow">01 / ABOUT</div><h2>A bit about<br>what I do.</h2></div><p class="section-note">Curiosity leads the process. Creativity shapes the result.</p></div><div class="about-card glass"><p>I’m a digital creator interested in how thoughtful design and technology can turn simple ideas into useful experiences. This is my space to share what I make, what I’m learning and the projects I’m exploring.</p><div class="about-side"><div><span>Focus</span><strong>Digital creation</strong></div><div><span>Interest</span><strong>Web design</strong></div><div><span>Approach</span><strong>Learn · Build · Improve</strong></div></div></div></section>
+<section class="wrap reveal growth-anchor" id="skills"><div class="section-head"><div><div class="eyebrow">02 / WHAT I’M GROWING</div><h2>Skills in<br>progress.</h2></div><p class="section-note">A few areas I’m exploring as I keep learning, experimenting and building.</p></div><div class="about-card glass"><p>My skills are always developing. I’m focused on learning by making real things, improving each version and staying curious about what’s possible.</p><div class="about-side"><div><span>01</span><strong>Web design & UI</strong></div><div><span>02</span><strong>Digital tools</strong></div><div><span>03</span><strong>Creative problem solving</strong></div><div><span>04</span><strong>Learning through projects</strong></div></div></div></section>
+<section class="wrap reveal growth-anchor" id="projects"><div class="section-head"><div><div class="eyebrow">03 / SELECTED WORK</div><h2>Things I’m<br>building.</h2></div><p class="section-note">A growing collection of experiments, tools and digital projects.</p></div><div class="projects">
 <article class="project glass"><div class="project-art"><div class="project-symbol">◎</div></div><div class="project-body"><div class="project-top"><span class="tag">DIGITAL TOOL</span><span class="number">PROJECT / 01</span></div><h3>Instagram Tool</h3><p>An independent Instagram-related tool project. More details and a live link will be added as the project is refined.</p></div></article>
 <article class="project glass"><div class="project-art"><div class="project-symbol">✳</div></div><div class="project-body"><div class="project-top"><span class="tag">WEB DESIGN</span><span class="number">PROJECT / 02</span></div><h3>Web Experiments</h3><p>A space for web design explorations, interface ideas and small digital builds.</p></div></article>
 </div></section>
-<section class="wrap reveal" id="contact"><div class="contact glass"><div><div class="eyebrow">04 / GET IN TOUCH</div><h2>Have an idea?</h2><p>I’m always exploring new things to create.</p></div><a class="btn primary" href="mailto:hello@bprabod.com">Say hello ↗</a></div></section>
+<section class="wrap reveal growth-anchor" id="contact"><div class="contact glass"><div><div class="eyebrow">04 / GET IN TOUCH</div><h2>Have an idea?</h2><p>I’m always exploring new things to create.</p></div><a class="btn primary" href="mailto:hello@bprabod.com">Say hello ↗</a></div></section>
 </main>
 <footer><div class="wrap footer-inner"><a class="footer-brand" href="#home">bprabod.</a><span>© <span id="year"></span> bprabod · Digital Creator</span><a href="#home">Back to top ↑</a></div></footer>
 <script>
@@ -87,11 +67,40 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const revealItems=document.querySelectorAll('.reveal');
 if(!reduced&&'IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -55px 0px'});revealItems.forEach(el=>io.observe(el))}else revealItems.forEach(el=>el.classList.add('visible'));
-const stage=document.getElementById('treeStage'),paths=[...stage.querySelectorAll('.tree-path')],nodes=[...stage.querySelectorAll('.tree-node')],pulse=document.getElementById('treePulse');
-const lengths=paths.map(p=>p.getTotalLength());paths.forEach((p,i)=>{p.style.strokeDasharray=lengths[i];p.style.strokeDashoffset=lengths[i]});
-let ticking=false,progress=0;
-function updateTree(){const r=stage.getBoundingClientRect(),vh=window.innerHeight;progress=Math.max(0,Math.min(1,(vh*.82-r.top)/(r.height+vh*.28)));paths.forEach((p,i)=>{const branch=i===0||i===2?progress:Math.max(0,(progress-.12)/.88);p.style.strokeDashoffset=lengths[i]*(1-branch);p.classList.toggle('draw',branch>.06)});nodes.forEach(n=>n.classList.toggle('active',progress>=Number(n.dataset.at)));const y=610-progress*592;pulse.setAttribute('cy',y.toFixed(1));pulse.style.opacity=progress>.015&&progress<.995?'1':'0';ticking=false}
-function onScroll(){if(!ticking){requestAnimationFrame(updateTree);ticking=true}}
-if(!reduced){window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);updateTree()}else{paths.forEach(p=>{p.style.strokeDashoffset=0;p.classList.add('draw')});nodes.forEach(n=>n.classList.add('active'))}
+const svg=document.getElementById('pageTree'),trunk=document.getElementById('pageTrunk'),branchGroup=document.getElementById('pageBranches'),flow=document.getElementById('pageFlow'),main=document.querySelector('main');
+let trunkLength=0,branchData=[],treePoints=[],treeRAF=false,treeProgress=0;
+function makePath(points){return points.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ')}
+function buildPageTree(){
+ const w=main.clientWidth,h=main.scrollHeight,center=w/2;
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';
+ const rel=el=>{const r=el.getBoundingClientRect(),m=main.getBoundingClientRect();return{x:r.left-m.left+r.width/2,y:r.top-m.top+r.height/2}};
+ const hero=document.querySelector('.hero'),about=document.querySelector('#about .about-card'),skills=document.querySelector('#skills .about-card'),projects=[...document.querySelectorAll('#projects .project')],contact=document.querySelector('#contact .contact');
+ const top=hero.getBoundingClientRect(),mr=main.getBoundingClientRect();
+ const startY=top.bottom-mr.top-12;
+ const anchors=[about,skills,...projects,contact].filter(Boolean).map((el,i)=>{const p=rel(el);const side=(i%2===0)?-1:1;return{x:Math.max(22,Math.min(w-22,p.x+side*Math.min(el.getBoundingClientRect().width*.42,220))),y:p.y}}).sort((a,b)=>a.y-b.y);
+ const endY=Math.min(h-30,Math.max(startY+100,...anchors.map(a=>a.y+100)));
+ const trunkPts=[{x:center,y:startY},...anchors.map((a,i)=>({x:center+Math.sin((i+1)*1.25)*Math.min(28,w*.035),y:a.y})),{x:center,y:endY}].sort((a,b)=>a.y-b.y);
+ treePoints=trunkPts;trunk.setAttribute('d',makePath(trunkPts));trunkLength=trunk.getTotalLength();
+ trunk.style.strokeDasharray=trunkLength;trunk.style.strokeDashoffset=trunkLength;
+ branchGroup.innerHTML='';branchData=[];
+ anchors.forEach((a,i)=>{const from=trunkPts[Math.min(i+1,trunkPts.length-2)],mid=(from.x+a.x)/2;
+ const d=`M ${from.x} ${from.y} C ${mid} ${from.y}, ${mid} ${a.y}, ${a.x} ${a.y}`;
+ const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('class','branch');branchGroup.appendChild(p);
+ const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;branchData.push({el:p,len,at:Math.max(0,Math.min(1,(a.y-startY)/Math.max(1,endY-startY)))});
+ const leaf=document.createElementNS('http://www.w3.org/2000/svg','circle');leaf.setAttribute('cx',a.x);leaf.setAttribute('cy',a.y);leaf.setAttribute('r',3.2);leaf.setAttribute('class','leaf');branchGroup.appendChild(leaf);branchData[branchData.length-1].leaf=leaf;
+ });
+ updatePageTree();
+}
+function updatePageTree(){
+ const r=main.getBoundingClientRect(),vh=innerHeight,travel=Math.max(1,main.scrollHeight-vh);
+ treeProgress=Math.max(0,Math.min(1,(-r.top+vh*.12)/travel));
+ const draw=Math.max(0,Math.min(1,(-r.top+vh*.78)/Math.max(1,main.scrollHeight-vh*.1)));
+ trunk.style.strokeDashoffset=trunkLength*(1-draw);
+ branchData.forEach(b=>{const p=Math.max(0,Math.min(1,(draw-b.at*.55)/.38));b.el.style.strokeDashoffset=b.len*(1-p);b.el.classList.toggle('active',p>.9);b.leaf.style.opacity=p>.9?'1':'0'});
+ const point=trunk.getPointAtLength(Math.max(0,Math.min(trunkLength,trunkLength*draw)));flow.setAttribute('cx',point.x);flow.setAttribute('cy',point.y);flow.style.opacity=draw>.01&&draw<.99?'1':'0';treeRAF=false;
+}
+function treeScroll(){if(!treeRAF){requestAnimationFrame(updatePageTree);treeRAF=true}}
+if(!reduced){buildPageTree();addEventListener('scroll',treeScroll,{passive:true});addEventListener('resize',()=>{buildPageTree()});if('ResizeObserver'in window)new ResizeObserver(()=>buildPageTree()).observe(main)}
+else{trunk.style.strokeDasharray='none';trunk.style.opacity='.6'}
 </script>
 </body></html>
