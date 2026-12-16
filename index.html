@@ -159,7 +159,9 @@ async function loadGithubProjects(){
    const card=document.createElement('article');card.className='project glass';
    const body=document.createElement('div');body.className='project-body';
    const top=document.createElement('div');top.className='project-top';
-   const tag=document.createElement('span');tag.className='tag';tag.textContent=repo.website?'WEBSITE':'GITHUB PROJECT';
+   const tag=document.createElement('span');tag.className='tag';
+   const projectType={niraaofficial:'CREATOR WEBSITE',ghostfollow:'WEB APP'};
+   tag.textContent=projectType[repo.name.toLowerCase()]||(repo.website?'LIVE WEBSITE':'OPEN SOURCE TOOL');
    const number=document.createElement('span');number.className='number';number.textContent='PROJECT / '+String(index+1).padStart(2,'0');
    top.append(tag,number);
    const title=document.createElement('h3');title.textContent=repo.name;
@@ -228,10 +230,11 @@ async function loadGithubProjects(){
   const projects=await Promise.all(repos.map(async repo=>{
    let website=(repo.homepage||'').trim();
    if(website&&!/^https?:\/\//i.test(website))website='https://'+website;
-   let description=(repo.description||'').trim();
+   let description='';
    let readme={description:'',website:''};
-   if(!website||!description)readme=await getReadmeInfo(repo);
+   readme=await getReadmeInfo(repo);
    if(!website)website=readme.website;
+   description=(readme.description||repo.description||'').trim();
    if(!website){
     try{
      const pages=await fetch('https://api.github.com/repos/bprabod/'+encodeURIComponent(repo.name)+'/pages',{headers:{Accept:'application/vnd.github+json'}});
