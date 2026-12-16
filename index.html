@@ -71,10 +71,7 @@ footer{padding:25px 0 35px;border-top:1px solid #ffffff12;color:#777687;font-siz
 </header>
 <section class="wrap reveal growth-anchor" id="about"><div class="section-head"><div><div class="eyebrow">01 / ABOUT</div><h2>A bit about<br>what I do.</h2></div><p class="section-note">Curiosity leads the process. Creativity shapes the result.</p></div><div class="about-card glass"><p>I’m a digital creator interested in how thoughtful design and technology can turn simple ideas into useful experiences. This is my space to share what I make, what I’m learning and the projects I’m exploring.</p><div class="about-side"><div><span>Focus</span><strong>Digital creation</strong></div><div><span>Interest</span><strong>Web design</strong></div><div><span>Approach</span><strong>Learn · Build · Improve</strong></div></div></div></section>
 <section class="wrap reveal growth-anchor" id="skills"><div class="section-head"><div><div class="eyebrow">02 / PROJECT-BACKED SKILLS</div><h2>What I’ve<br>built with.</h2></div><p class="section-note">A few technologies I’ve explored through building and experimenting.</p></div><div class="about-card glass"><p>These are some of the technologies I’ve worked with while creating personal projects and learning by doing.</p><div class="about-side skill-bars" id="github-skills" aria-label="Programming languages detected in public GitHub repositories"><p class="skill-status" id="github-skills-status" aria-live="polite">Loading GitHub language data…</p><div class="skill-item skill-manual"><div class="skill-label"><span>＋</span><strong>Supabase Auth &amp; PostgreSQL</strong></div><p class="skill-status">Also explored through project work.</p></div></div></div></section>
-<section class="wrap reveal growth-anchor" id="projects"><div class="section-head"><div><div class="eyebrow">03 / SELECTED WORK</div><h2>Things I’m<br>building.</h2></div><p class="section-note">A growing collection of experiments, tools and digital projects.</p></div><div class="projects">
-<article class="project glass"><div class="project-body"><div class="project-top"><span class="tag">CREATOR WEBSITE</span><span class="number">PROJECT / 01</span></div><h3>NIRAA</h3><p>Official website for a gaming creator, featuring videos, games, setup details and community links.</p><div class="project-links"><a href="https://bprabod.github.io/niraaofficial/" target="_blank" rel="noopener noreferrer">Visit website</a></div></div></article>
-<article class="project glass"><div class="project-body"><div class="project-top"><span class="tag">WEB TOOL</span><span class="number">PROJECT / 02</span></div><h3>GhostFollow</h3><p>A tool that compares an Instagram data export to show which accounts you follow that do not appear in your followers list.</p><div class="project-links"><a href="https://bprabod.github.io/GhostFollow/" target="_blank" rel="noopener noreferrer">Visit website</a><a href="https://github.com/bprabod/GhostFollow" target="_blank" rel="noopener noreferrer">Source code</a></div></div></article>
-</div></section>
+<section class="wrap reveal growth-anchor" id="projects"><div class="section-head"><div><div class="eyebrow">03 / SELECTED WORK</div><h2>Things I’m<br>building.</h2></div><p class="section-note">A growing collection of experiments, tools and digital projects.</p></div><div class="projects" id="github-projects" aria-live="polite"><p class="skill-status" id="github-projects-status">Loading projects…</p></div></section>
 <section class="wrap reveal growth-anchor" id="contact"><div class="contact glass"><div><div class="eyebrow">04 / GET IN TOUCH</div><h2>Have an idea?</h2><p>I’m always exploring new things to create.</p></div><a class="btn primary" href="mailto:hello@bprabod.com">Say hello ↗</a></div></section>
 </main>
 <footer><div class="wrap footer-inner"><a class="footer-brand" href="#home">bprabod.</a><span>© <span id="year"></span> bprabod · Digital Creator</span><a href="#home">Back to top ↑</a></div></footer>
@@ -147,5 +144,59 @@ async function loadGithubLanguages(){
  }
 }
 loadGithubLanguages();
+
+async function loadGithubProjects(){
+ const container=document.getElementById('github-projects');
+ const status=document.getElementById('github-projects-status');
+ const cacheKey='bprabod-github-projects-v1';
+ const cacheMs=30*60*1000;
+ const hiddenSourceRepos=new Set(['niraaofficial']);
+ function renderProjects(repos){
+  container.innerHTML='';
+  if(!repos.length){container.textContent='No public projects found yet.';return;}
+  repos.forEach((repo,index)=>{
+   const card=document.createElement('article');card.className='project glass';
+   const body=document.createElement('div');body.className='project-body';
+   const top=document.createElement('div');top.className='project-top';
+   const tag=document.createElement('span');tag.className='tag';tag.textContent=repo.website?'WEBSITE':'GITHUB PROJECT';
+   const number=document.createElement('span');number.className='number';number.textContent='PROJECT / '+String(index+1).padStart(2,'0');
+   top.append(tag,number);
+   const title=document.createElement('h3');title.textContent=repo.name;
+   const description=document.createElement('p');description.textContent=repo.description||'A project I’ve been building and exploring.';
+   const links=document.createElement('div');links.className='project-links';
+   const addLink=(label,url)=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;links.append(a);};
+   if(repo.website)addLink('Visit website',repo.website);
+   if(!hiddenSourceRepos.has(repo.name.toLowerCase()))addLink('Source code',repo.html_url);
+   body.append(top,title,description,links);card.append(body);container.append(card);
+  });
+ }
+ try{
+  const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');
+  if(cached&&cached.savedAt&&Date.now()-cached.savedAt<cacheMs&&Array.isArray(cached.projects))renderProjects(cached.projects);
+  const response=await fetch('https://api.github.com/users/bprabod/repos?type=owner&sort=updated&per_page=100',{headers:{Accept:'application/vnd.github+json'}});
+  if(!response.ok)throw new Error('GitHub API request failed ('+response.status+')');
+  const repos=(await response.json()).filter(repo=>!repo.fork&&!repo.archived&&repo.size>0&&repo.name.toLowerCase()!=='bprabod');
+  const projects=await Promise.all(repos.map(async repo=>{
+   let website=(repo.homepage||'').trim();
+   if(website&&!/^https?:\\/\\//i.test(website))website='https://'+website;
+   if(!website){
+    try{
+     const pages=await fetch('https://api.github.com/repos/bprabod/'+encodeURIComponent(repo.name)+'/pages',{headers:{Accept:'application/vnd.github+json'}});
+     if(pages.ok){const data=await pages.json();website=data.html_url||'';}
+    }catch(e){}
+   }
+   return {name:repo.name,description:repo.description||'',html_url:repo.html_url,website};
+  }));
+  projects.sort((a,b)=>{
+   const priority=name=>name.toLowerCase()==='niraaofficial'?0:name.toLowerCase()==='ghostfollow'?1:2;
+   return priority(a.name)-priority(b.name)||a.name.localeCompare(b.name);
+  });
+  localStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),projects}));
+  renderProjects(projects);
+ }catch(error){
+  if(!container.querySelector('.project'))status.textContent='Could not load GitHub projects right now. Please refresh later.';
+ }
+}
+loadGithubProjects();
 </script>
 </body></html>
