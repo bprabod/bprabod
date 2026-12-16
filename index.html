@@ -31,7 +31,7 @@ main{position:relative;isolation:isolate}
 main>.page-tree{position:absolute;inset:0 auto 0 0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
 .page-tree path{fill:none;stroke:#c8a96b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.16;filter:drop-shadow(0 0 4px #c8a96b55)}
 .page-tree .trunk{stroke-width:2.8;opacity:.27}
-.page-tree .branch{stroke-width:1.55}
+.page-tree .branch{stroke-width:1.75;opacity:.22}.page-tree .branch.active{opacity:.9}
 .page-tree .active{opacity:.82;filter:drop-shadow(0 0 6px #e1c17f99)}
 .page-tree .flow{fill:#f1d69a;filter:drop-shadow(0 0 8px #f1d69a);opacity:0}
 .page-tree .leaf{fill:#c8a96b;opacity:0;filter:drop-shadow(0 0 7px #c8a96b)}
@@ -84,7 +84,7 @@ function buildPageTree(){
  trunk.style.strokeDasharray=trunkLength;trunk.style.strokeDashoffset=trunkLength;
  branchGroup.innerHTML='';branchData=[];
  anchors.forEach((a,i)=>{const from=trunkPts[Math.min(i+1,trunkPts.length-2)],mid=(from.x+a.x)/2;
- const d=`M ${from.x} ${from.y} C ${mid} ${from.y}, ${mid} ${a.y}, ${a.x} ${a.y}`;
+ const bend=Math.max(34,Math.min(110,Math.abs(a.x-from.x)*.42));const dir=a.x>=from.x?1:-1;const d=`M ${from.x} ${from.y} C ${from.x+dir*bend} ${from.y+18}, ${a.x-dir*bend} ${a.y-18}, ${a.x} ${a.y}`;
  const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('class','branch');branchGroup.appendChild(p);
  const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;branchData.push({el:p,len,at:Math.max(0,Math.min(1,(a.y-startY)/Math.max(1,endY-startY)))});
  const leaf=document.createElementNS('http://www.w3.org/2000/svg','circle');leaf.setAttribute('cx',a.x);leaf.setAttribute('cy',a.y);leaf.setAttribute('r',3.2);leaf.setAttribute('class','leaf');branchGroup.appendChild(leaf);branchData[branchData.length-1].leaf=leaf;
