@@ -26,16 +26,15 @@ h1{font-size:clamp(4rem,9vw,7.6rem);line-height:.94;letter-spacing:-.095em;margi
 section{padding:96px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:34px}.section-head h2{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.075em;line-height:1.05;margin:12px 0 0}.section-note{color:var(--muted);font-size:.85rem;max-width:310px}
 .glass{border:1px solid var(--edge);background:linear-gradient(145deg,rgba(225,225,232,.095),rgba(120,120,130,.025));backdrop-filter:blur(24px);box-shadow:inset 0 1px #ffffff17,0 22px 70px #0005;position:relative;overflow:hidden}
 .about-card{border-radius:22px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:35px}.about-card p{color:#aaaab2;margin:0;line-height:1.95}.about-side{border-left:1px solid var(--edge);padding-left:30px;display:flex;flex-direction:column;justify-content:center;gap:15px}.about-side div{display:flex;justify-content:space-between;gap:15px;font-size:.85rem}.about-side span:first-child{color:var(--muted)}
-/* One continuous living tree spanning the full page */
-main{position:relative;isolation:isolate}
-main>.page-tree{position:absolute;inset:0 auto 0 0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
-.page-tree path{fill:none;stroke:#c8a96b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.16;filter:drop-shadow(0 0 4px #c8a96b55)}
-.page-tree .trunk{stroke-width:2.8;opacity:.27}
-.page-tree .branch{stroke-width:1.75;opacity:.22}.page-tree .branch.active{opacity:.9}
-.page-tree .active{opacity:.82;filter:drop-shadow(0 0 6px #e1c17f99)}
-.page-tree .flow{fill:#f1d69a;filter:drop-shadow(0 0 8px #f1d69a);opacity:0}
-.page-tree .leaf{fill:#c8a96b;opacity:0;filter:drop-shadow(0 0 7px #c8a96b)}
-.growth-anchor{position:relative;z-index:1}
+/* Quiet monochrome ambient background motion */
+body{background:#070708}
+.ambient-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.ambient-bg:before,.ambient-bg:after{content:"";position:absolute;width:min(62vw,760px);aspect-ratio:1;border-radius:50%;filter:blur(100px);opacity:.11;will-change:transform}
+.ambient-bg:before{top:-34%;left:-22%;background:radial-gradient(circle,#a6a6b2 0%,#777782 22%,transparent 68%);animation:ambientDrift 28s ease-in-out infinite alternate}
+.ambient-bg:after{right:-25%;top:35%;background:radial-gradient(circle,#777780 0%,#55555e 24%,transparent 68%);opacity:.075;animation:ambientDrift 34s ease-in-out infinite alternate-reverse}
+.page-arrive{position:fixed;inset:0;z-index:80;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,#ffffff12,transparent 58%),#070708;opacity:1;animation:pageArrive 1.35s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ambientDrift{0%{transform:translate3d(-3%,0,0) scale(.92)}100%{transform:translate3d(8%,12%,0) scale(1.12)}}
+@keyframes pageArrive{0%{opacity:1}65%{opacity:.35}100%{opacity:0;visibility:hidden}}
 .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.project{border-radius:21px;transition:transform .8s var(--ease),border-color .6s,box-shadow .6s}.project:hover{transform:translateY(-9px);border-color:#ffffff45;box-shadow:0 30px 80px #000a}.project-art{height:205px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#ffffff18,transparent 60%),linear-gradient(135deg,#222328,#0c0c0f)}.project-art:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 22px #ffffff06,0 0 0 44px #ffffff04}.project-symbol{position:relative;width:95px;height:95px;border-radius:26px;border:1px solid #ffffff30;background:#ffffff12;backdrop-filter:blur(20px);display:grid;place-items:center;font-size:2.2rem;box-shadow:0 15px 45px #0007}.project-body{padding:23px}.project-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{font-size:.6rem;color:#dedee5}.number{font-size:.62rem;color:#737184}.project h3{font-size:1.25rem;letter-spacing:-.04em;margin:12px 0 7px}.project p{color:var(--muted);font-size:.85rem;line-height:1.8;margin:0}
 .contact{border-radius:25px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:25px}.contact h2{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.08em;line-height:1.05;margin:13px 0}.contact p{color:var(--muted);margin:0}.contact .btn{white-space:nowrap}
 footer{padding:25px 0 35px;border-top:1px solid #ffffff12;color:#777687;font-size:.72rem}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-brand{color:#ddd;font-weight:800;font-size:1rem;letter-spacing:-.06em}
@@ -46,9 +45,9 @@ footer{padding:25px 0 35px;border-top:1px solid #ffffff12;color:#777687;font-siz
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}.tree-node{opacity:1;transform:none}.tree-node.node-5{transform:none}.tree-path{stroke-dashoffset:0!important;opacity:1}}
 </style>
 </head>
-<body>
+<body><div class="ambient-bg" aria-hidden="true"></div><div class="page-arrive" aria-hidden="true"></div>
 <div class="nav-wrap wrap"><nav class="nav" aria-label="Main navigation"><a class="brand brand-avatar" href="#home" aria-label="bprabod home"><img src="assets/profile.webp" alt="" width="42" height="42"><span class="sr-only">bprabod</span></a><div class="nav-links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div><a class="nav-cta mono" href="#contact">Let's connect ↗</a></nav></div>
-<main><svg class="page-tree" id="pageTree" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="pageGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f7443"/><stop offset=".48" stop-color="#c8a96b"/><stop offset="1" stop-color="#f1d69a"/></linearGradient></defs><path class="trunk" id="pageTrunk" stroke="url(#pageGold)"></path><g id="pageBranches"></g><circle class="flow" id="pageFlow" r="4"></circle></svg>
+<main>
 <header class="hero wrap" id="home">
 <div class="hero-copy"><div class="eyebrow"><i class="dot"></i> DIGITAL CREATOR</div><h1>Ideas into<br><span class="glow">digital.</span></h1><p class="lead">I’m bprabod — exploring web design and creating digital experiences, useful tools and projects with curiosity and creativity.</p><div class="actions"><a class="btn primary" href="#projects">Explore my work ↗</a><a class="btn secondary" href="#about">A little about me</a></div></div>
 <div class="visual profile-visual" aria-label="Profile photo of bprabod"><div class="orb"></div><div class="profile-frame"><img class="profile-photo" src="assets/profile.webp" alt="bprabod profile portrait" width="320" height="320" fetchpriority="high"><div class="profile-caption"><span class="profile-status"></span><span>bprabod · DIGITAL CREATOR</span></div></div><div class="float-chip chip-one">✦ CREATIVE MINDSET</div><div class="float-chip chip-two">BUILDING IDEAS ↗</div></div>
@@ -67,40 +66,5 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const revealItems=document.querySelectorAll('.reveal');
 if(!reduced&&'IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -55px 0px'});revealItems.forEach(el=>io.observe(el))}else revealItems.forEach(el=>el.classList.add('visible'));
-const svg=document.getElementById('pageTree'),trunk=document.getElementById('pageTrunk'),branchGroup=document.getElementById('pageBranches'),flow=document.getElementById('pageFlow'),main=document.querySelector('main');
-let trunkLength=0,branchData=[],treePoints=[],treeRAF=false,treeProgress=0;
-function makePath(points){return points.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ')}
-function buildPageTree(){
- const w=main.clientWidth,h=main.scrollHeight,center=w/2;
- svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';
- const rel=el=>{const r=el.getBoundingClientRect(),m=main.getBoundingClientRect();return{x:r.left-m.left+r.width/2,y:r.top-m.top+r.height/2}};
- const hero=document.querySelector('.hero'),about=document.querySelector('#about .about-card'),skills=document.querySelector('#skills .about-card'),projects=[...document.querySelectorAll('#projects .project')],contact=document.querySelector('#contact .contact');
- const top=hero.getBoundingClientRect(),mr=main.getBoundingClientRect();
- const startY=top.bottom-mr.top-12;
- const anchors=[about,skills,...projects,contact].filter(Boolean).map((el,i)=>{const p=rel(el);const side=(i%2===0)?-1:1;return{x:Math.max(22,Math.min(w-22,p.x+side*Math.min(el.getBoundingClientRect().width*.42,220))),y:p.y}}).sort((a,b)=>a.y-b.y);
- const endY=Math.min(h-30,Math.max(startY+100,...anchors.map(a=>a.y+100)));
- const trunkPts=[{x:center,y:startY},...anchors.map((a,i)=>({x:center+Math.sin((i+1)*1.25)*Math.min(28,w*.035),y:a.y})),{x:center,y:endY}].sort((a,b)=>a.y-b.y);
- treePoints=trunkPts;trunk.setAttribute('d',makePath(trunkPts));trunkLength=trunk.getTotalLength();
- trunk.style.strokeDasharray=trunkLength;trunk.style.strokeDashoffset=trunkLength;
- branchGroup.innerHTML='';branchData=[];
- anchors.forEach((a,i)=>{const from=trunkPts[Math.min(i+1,trunkPts.length-2)],mid=(from.x+a.x)/2;
- const bend=Math.max(34,Math.min(110,Math.abs(a.x-from.x)*.42));const dir=a.x>=from.x?1:-1;const d=`M ${from.x} ${from.y} C ${from.x+dir*bend} ${from.y+18}, ${a.x-dir*bend} ${a.y-18}, ${a.x} ${a.y}`;
- const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('class','branch');branchGroup.appendChild(p);
- const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;branchData.push({el:p,len,at:Math.max(0,Math.min(1,(a.y-startY)/Math.max(1,endY-startY)))});
- const leaf=document.createElementNS('http://www.w3.org/2000/svg','circle');leaf.setAttribute('cx',a.x);leaf.setAttribute('cy',a.y);leaf.setAttribute('r',3.2);leaf.setAttribute('class','leaf');branchGroup.appendChild(leaf);branchData[branchData.length-1].leaf=leaf;
- });
- updatePageTree();
-}
-function updatePageTree(){
- const r=main.getBoundingClientRect(),vh=innerHeight,travel=Math.max(1,main.scrollHeight-vh);
- treeProgress=Math.max(0,Math.min(1,(-r.top+vh*.12)/travel));
- const draw=Math.max(0,Math.min(1,(-r.top+vh*.78)/Math.max(1,main.scrollHeight-vh*.1)));
- trunk.style.strokeDashoffset=trunkLength*(1-draw);
- branchData.forEach(b=>{const p=Math.max(0,Math.min(1,(draw-b.at*.55)/.38));b.el.style.strokeDashoffset=b.len*(1-p);b.el.classList.toggle('active',p>.9);b.leaf.style.opacity=p>.9?'1':'0'});
- const point=trunk.getPointAtLength(Math.max(0,Math.min(trunkLength,trunkLength*draw)));flow.setAttribute('cx',point.x);flow.setAttribute('cy',point.y);flow.style.opacity=draw>.01&&draw<.99?'1':'0';treeRAF=false;
-}
-function treeScroll(){if(!treeRAF){requestAnimationFrame(updatePageTree);treeRAF=true}}
-if(!reduced){buildPageTree();addEventListener('scroll',treeScroll,{passive:true});addEventListener('resize',()=>{buildPageTree()});if('ResizeObserver'in window)new ResizeObserver(()=>buildPageTree()).observe(main)}
-else{trunk.style.strokeDasharray='none';trunk.style.opacity='.6'}
 </script>
 </body></html>
