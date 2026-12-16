@@ -179,7 +179,7 @@ async function loadGithubProjects(){
   const repos=(await response.json()).filter(repo=>!repo.fork&&!repo.archived&&repo.size>0&&repo.name.toLowerCase()!=='bprabod');
   const projects=await Promise.all(repos.map(async repo=>{
    let website=(repo.homepage||'').trim();
-   if(website&&!/^https?:\\/\\//i.test(website))website='https://'+website;
+   if(website&&!/^https?:\/\//i.test(website))website='https://'+website;
    if(!website){
     try{
      const pages=await fetch('https://api.github.com/repos/bprabod/'+encodeURIComponent(repo.name)+'/pages',{headers:{Accept:'application/vnd.github+json'}});
